@@ -18,6 +18,7 @@ class ArticlesController < ApplicationController
     @article = Article.new(article_params)
 
     if @article.save
+      PublishToTelegramService.new(@article).call
       redirect_to @article, notice: "Статтю створено."
     else
       render :new, status: :unprocessable_entity

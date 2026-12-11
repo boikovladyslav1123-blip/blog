@@ -68,3 +68,7 @@ end
 gem "devise", "~> 5.0"
 gem "rails_admin", "~> 3.3"
 gem "cssbundling-rails"
+
+gem "telegram-bot-ruby", "~> 2.10"
+
+gem "dotenv", "~> 3.2", groups: [ :development, :test ]

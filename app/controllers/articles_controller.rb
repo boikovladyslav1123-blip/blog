@@ -1,7 +1,7 @@
 class ArticlesController < ApplicationController
-  http_basic_authenticate_with name: "admin", password: "secret", except: [:index, :show]
+  http_basic_authenticate_with name: "admin", password: "secret", except: [ :index, :show ]
 
-  before_action :set_article, only: [:show, :edit, :update, :destroy]
+  before_action :set_article, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @articles = Article.order(created_at: :desc)

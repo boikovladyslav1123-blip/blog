@@ -7,3 +7,9 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+# Адміністратор для входу в RailsAdmin (/admin)
+User.find_or_create_by!(email: "admin@blog.com") do |u|
+  u.password = "admin123"
+  u.admin = true
+end

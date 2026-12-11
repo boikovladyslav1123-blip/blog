@@ -19,11 +19,27 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <nav class="topnav">
+      <%= link_to "Мій блог", root_path, class: "brand" %>
+      <div class="topnav-right">
+        <% if user_signed_in? %>
+          <span class="meta"><%= current_user.email %></span>
+          <% if current_user.admin? %>
+            <%= link_to "Адмінка", rails_admin_path %>
+          <% end %>
+          <%= button_to "Вийти", destroy_user_session_path, method: :delete, class: "link" %>
+        <% else %>
+          <%= link_to "Увійти", new_user_session_path %>
+          <%= link_to "Реєстрація", new_user_registration_path %>
+        <% end %>
+      </div>
+    </nav>
+    <% unless controller.is_a?(ArticlesController) %><%= render "shared/flash" %><% end %>
     <%= yield %>
   </body>
 </html>

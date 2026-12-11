@@ -1,0 +1,13 @@
+<%= form_with model: [article, Comment.new] do |form| %>
+  <div class="field">
+    <%= form.label :commenter, "Ім'я" %>
+    <%= form.text_field :commenter %>
+  </div>
+
+  <div class="field">
+    <%= form.label :body, "Коментар" %>
+    <%= form.text_area :body, rows: 3 %>
+  </div>
+
+  <%= form.submit "Надіслати", class: "button" %>
+<% end %>

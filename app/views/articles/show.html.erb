@@ -1,0 +1,20 @@
+<%= render "shared/flash" %>
+
+<p><%= link_to "← Усі статті", root_path %></p>
+
+<h1><%= @article.title %></h1>
+<p class="meta"><%= @article.created_at.strftime("%d.%m.%Y %H:%M") %></p>
+
+<div class="body"><%= simple_format(@article.body) %></div>
+
+<div class="actions">
+  <%= link_to "Редагувати", edit_article_path(@article), class: "button" %>
+  <%= button_to "Видалити", @article, method: :delete,
+        form: { data: { turbo_confirm: "Видалити статтю?" } }, class: "button danger" %>
+</div>
+
+<h2>Коментарі (<%= @article.comments.count %>)</h2>
+<%= render @article.comments %>
+
+<h3>Додати коментар</h3>
+<%= render "comments/form", article: @article %>

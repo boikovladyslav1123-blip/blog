@@ -1,0 +1,23 @@
+<%= form_with model: article do |form| %>
+  <% if article.errors.any? %>
+    <div class="errors">
+      <ul>
+        <% article.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, "Заголовок" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= form.label :body, "Текст" %>
+    <%= form.text_area :body, rows: 8 %>
+  </div>
+
+  <%= form.submit "Зберегти", class: "button" %>
+<% end %>

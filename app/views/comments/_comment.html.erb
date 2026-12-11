@@ -1,0 +1,7 @@
+<div class="comment">
+  <p><strong><%= comment.commenter %></strong>
+    <span class="meta"><%= comment.created_at.strftime("%d.%m.%Y %H:%M") %></span></p>
+  <p><%= comment.body %></p>
+  <%= button_to "Видалити", article_comment_path(comment.article, comment), method: :delete,
+        form: { data: { turbo_confirm: "Видалити коментар?" } }, class: "link danger" %>
+</div>
